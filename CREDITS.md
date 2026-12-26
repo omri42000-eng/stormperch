@@ -1,0 +1,48 @@
+# Credits
+
+## The four snipers
+Maya, Rook, Zuri and Kenji are built from **MakeHuman** data, which its makers released into the public domain (**CC0 1.0**, http://www.makehumancommunity.org): Data Collection AB, Joel Palmius, Jonas Hauquier. The files were read from the npm package `ara3d-data` 1.4.0, whose licence file says the same.
+
+| Taken from there | Made here on top |
+|---|---|
+| Body shape and its variations, skins, eyes, brows, lashes, four outfits, four pairs of shoes | proportions, muscle growth, colours, vests, pouches, backpacks, headsets, goggles, texture sheets, a 27-bone skeleton |
+| Hair: ponytail 01, short 02, short 04, afro 01 (MakeHuman); French braid variation (Elvaerwyn), hair 01, 02 and 05 (culturalibre), low bun (RehmanPolanski), two bobs (Margaret Toigo), all CC0 | new hair colours, one grey texture for all styles, shade |
+
+`tools/blender/make_people.py` builds `public/people/`. All movement (running, crouching, aiming, cheering, falling) is worked out by the game's own code in `src/render/person.ts` and `ragdoll.ts`.
+
+## Everything else is made for this game
+| What | Where it is made |
+|---|---|
+| Bricks, barrels, crates, palms, ferns, flowers, cacti, rocks, boats, lighthouse, balloons, clouds, flags | `tools/blender/make_props.py`, `kit.py` |
+| The islands, the canyon cliffs and what lies behind them | `tools/blender/make_ground.py` |
+| Five rifles, shotgun, rocket launcher, medkit, ammunition, cash | `tools/blender/make_props.py` |
+| Sand, rock, stone and grass surfaces | `tools/blender/make_textures.py` |
+| Portraits and weapon pictures in the menus | `tools/blender/make_icons.py`, drawn from the models above |
+| Sea, sky, sunlight, smoke, fire, dust, bullet trails | `src/render/materials.ts`, `effects.ts`, `particles.ts`, `trail.ts` |
+| All sound effects and the music | `src/audio/engine.ts` (Web Audio) |
+| Icon | drawn as SVG inside `index.html` |
+
+The course of a match is modelled on the mobile game Snipers Duel (Voodoo): hide behind a brick wall, three bullets, change over. No picture, model, sound, text, name or code of that game is used here.
+
+The interface uses fonts already on the player's device. A photo that a player chooses is read on their own device and kept in that browser. It leaves the device in one case only: in a duel with a friend online, the friend's game receives the face to show it.
+
+The people in `tests/photos` are drawn (MakeHuman data, `tools/blender/make_test_faces.py`). None of them exists.
+
+## Reading faces
+| What | From | Licence |
+|---|---|---|
+| BlazeFace and FaceMesh models (`public/face/`) | Google MediaPipe, taken from the npm package `@vladmandic/human` 3.3.6 (MIT) | Apache-2.0, text in `public/face/LICENSE.txt` |
+| Shaping the head and painting the skin | made here, `src/face/` | - |
+
+## Libraries
+| Library | Licence | Used for |
+|---|---|---|
+| three.js | MIT | 3D drawing (WebGPU and WebGL 2) |
+| Rapier (`@dimforge/rapier3d-compat`) | Apache-2.0 | loose bricks |
+| TensorFlow.js (core, converter, CPU backend) | Apache-2.0 | running the two face models, loaded with the first photo |
+| `@noble/ciphers`, `@noble/curves`, `@noble/hashes` | MIT | encrypting what goes to a friend far away |
+| Blender (as the Python module `bpy`) | GPL | making the models; not part of the game |
+| Vite, TypeScript, Vitest, Playwright, aedes, ws | MIT / Apache-2.0 | building and testing only |
+
+## Services used in a duel by code
+Public and free, without an account: the MQTT brokers of EMQX, HiveMQ, Mosquitto and Eclipse, and the Nostr relays damus.io, primal.net, offchain.pub and snort.social pass on encrypted notes; the STUN servers of Google and Cloudflare help to open the direct line. They are contacted only after a player makes or types a code.
