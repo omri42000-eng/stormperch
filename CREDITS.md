@@ -15,7 +15,8 @@ Maya, Rook, Zuri and Kenji are built from **MakeHuman** data, which its makers r
 |---|---|
 | Bricks, barrels, crates, palms, ferns, flowers, cacti, rocks, boats, lighthouse, balloons, clouds, flags | `tools/blender/make_props.py`, `kit.py` |
 | The islands, the canyon cliffs and what lies behind them | `tools/blender/make_ground.py` |
-| Five rifles, shotgun, rocket launcher, medkit, ammunition, cash | `tools/blender/make_props.py` |
+| Five rifles, the bonus rifle, shotgun, rocket launcher, medkit, ammunition, cash | `tools/blender/make_props.py` |
+| Gloved hands and cuffs | `tools/blender/make_gloves.py` |
 | Sand, rock, stone and grass surfaces | `tools/blender/make_textures.py` |
 | Portraits and weapon pictures in the menus | `tools/blender/make_icons.py`, drawn from the models above |
 | Sea, sky, sunlight, smoke, fire, dust, bullet trails | `src/render/materials.ts`, `effects.ts`, `particles.ts`, `trail.ts` |
@@ -32,7 +33,7 @@ The people in `tests/photos` are drawn (MakeHuman data, `tools/blender/make_test
 | What | From | Licence |
 |---|---|---|
 | BlazeFace and FaceMesh models (`public/face/`) | Google MediaPipe, taken from the npm package `@vladmandic/human` 3.3.6 (MIT) | Apache-2.0, text in `public/face/LICENSE.txt` |
-| Shaping the head and painting the skin | made here, `src/face/` | - |
+| Shaping the head and laying the photo over it | made here, `src/face/` | - |
 
 ## Libraries
 | Library | Licence | Used for |
@@ -41,7 +42,7 @@ The people in `tests/photos` are drawn (MakeHuman data, `tools/blender/make_test
 | Rapier (`@dimforge/rapier3d-compat`) | Apache-2.0 | loose bricks |
 | TensorFlow.js (core, converter, CPU backend) | Apache-2.0 | running the two face models, loaded with the first photo |
 | `@noble/ciphers`, `@noble/curves`, `@noble/hashes` | MIT | encrypting what goes to a friend far away |
-| Blender (as the Python module `bpy`) | GPL | making the models; not part of the game |
+| Blender (as the Python module `bpy`), scikit-image | GPL, BSD | making the models; not part of the game |
 | Vite, TypeScript, Vitest, Playwright, aedes, ws | MIT / Apache-2.0 | building and testing only |
 
 ## Services used in a duel by code
