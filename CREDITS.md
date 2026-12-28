@@ -40,11 +40,12 @@ The people in `tests/photos` are drawn (MakeHuman data, `tools/blender/make_test
 ## Libraries
 | Library | Licence | Used for |
 |---|---|---|
-| three.js | MIT | 3D drawing (WebGPU and WebGL 2) |
+| three.js | MIT | 3D drawing (WebGPU and WebGL 2), with its FXAA and its version of AMD FSR 1 (MIT) |
 | Rapier (`@dimforge/rapier3d-compat`) | Apache-2.0 | loose bricks |
 | TensorFlow.js (core, converter, CPU backend) | Apache-2.0 | running the two face models, loaded with the first photo |
 | `@noble/ciphers`, `@noble/curves`, `@noble/hashes` | MIT | encrypting what goes to a friend far away |
 | Blender (as the Python module `bpy`), scikit-image | GPL, BSD | making the models; not part of the game |
+| meshoptimizer | MIT | making the lighter models; not part of the game |
 | Vite, TypeScript, Vitest, Playwright, aedes, ws | MIT / Apache-2.0 | building and testing only |
 
 ## Services used in a duel by code
