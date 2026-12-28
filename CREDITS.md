@@ -5,7 +5,7 @@ Maya, Rook, Zuri and Kenji are built from **MakeHuman** data, which its makers r
 
 | Taken from there | Made here on top |
 |---|---|
-| Body shape and its variations, skins, eyes, brows, lashes, four outfits, four pairs of shoes | proportions, muscle growth, colours, vests, pouches, backpacks, headsets, goggles, texture sheets, a 27-bone skeleton |
+| Body shape and its variations, skins, eyes, brows, lashes, four outfits, four pairs of shoes | proportions, muscle growth, field cloth, folds, pores, plate carriers, pouches, backpacks, headsets, goggles, texture and relief sheets, a 27-bone skeleton |
 | Hair: ponytail 01, short 02, short 04, afro 01 (MakeHuman); French braid variation (Elvaerwyn), hair 01, 02 and 05 (culturalibre), low bun (RehmanPolanski), two bobs (Margaret Toigo), all CC0 | new hair colours, one grey texture for all styles, shade |
 
 `tools/blender/make_people.py` builds `public/people/`. All movement (running, crouching, aiming, cheering, falling) is worked out by the game's own code in `src/render/person.ts` and `ragdoll.ts`.
@@ -13,14 +13,16 @@ Maya, Rook, Zuri and Kenji are built from **MakeHuman** data, which its makers r
 ## Everything else is made for this game
 | What | Where it is made |
 |---|---|
-| Bricks, barrels, crates, palms, ferns, flowers, cacti, rocks, boats, lighthouse, balloons, clouds, flags | `tools/blender/make_props.py`, `kit.py` |
-| The islands, the canyon cliffs and what lies behind them | `tools/blender/make_ground.py` |
-| Five rifles, the bonus rifle, shotgun, rocket launcher, medkit, ammunition, cash | `tools/blender/make_props.py` |
+| Bricks, barrels, crates, cacti, boats, lighthouse, balloons, flags | `tools/blender/make_props.py`, `kit.py` |
+| Skies with clouds: light scattered in air and in clouds with volume, computed point by point | `tools/art/sky.c`, `pictures.py` |
+| Leaves, grass and flowers, modelled blade by blade and drawn onto one sheet; palms, bushes, ferns built from it | `tools/art/leaves.py`, `plants.py` |
+| Sand, rock, stone, wood, bark, soil, tree tops, waves and foam, worked out from shapes and noise; the meadow is drawn from 24,000 blades | `tools/art/surf.py`, `leaves.py` |
+| The islands, cliffs, rocks and stone pillars; the far islands | `tools/blender/make_ground.py`, `tools/art/land.py` |
+| Five rifles, the bonus rifle, shotgun, rocket launcher, medkit, ammunition, cash. The rifles follow the proportions and parts of real kinds of sniper rifles; no photo, drawing, name or mark of a maker is used | `tools/blender/make_props.py` |
 | Gloved hands and cuffs | `tools/blender/make_gloves.py` |
-| Sand, rock, stone and grass surfaces | `tools/blender/make_textures.py` |
 | Portraits and weapon pictures in the menus | `tools/blender/make_icons.py`, drawn from the models above |
 | Sea, sky, sunlight, smoke, fire, dust, bullet trails | `src/render/materials.ts`, `effects.ts`, `particles.ts`, `trail.ts` |
-| All sound effects and the music | `src/audio/engine.ts` (Web Audio) |
+| All sound effects and the music; the gunshots | `src/audio/engine.ts` (Web Audio), `guns.ts` |
 | Icon | drawn as SVG inside `index.html` |
 
 The course of a match is modelled on the mobile game Snipers Duel (Voodoo): hide behind a brick wall, three bullets, change over. No picture, model, sound, text, name or code of that game is used here.
