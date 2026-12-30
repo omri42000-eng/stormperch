@@ -48,5 +48,8 @@ The people in `tests/photos` are drawn (MakeHuman data, `tools/blender/make_test
 | meshoptimizer | MIT | making the lighter models; not part of the game |
 | Vite, TypeScript, Vitest, Playwright, aedes, ws | MIT / Apache-2.0 | building and testing only |
 
+## Movements of the people
+The walks, runs, jumps, punches, kicks, falls and the way back onto the feet were recorded on living people. The data used in this project was obtained from mocap.cs.cmu.edu. The database was created with funding from NSF EIA-0196217. It is free for all uses, also commercial ones. The files were read in the BVH form made by B. Hahne (cgspeed). `tools/motion/moves_list.py` names every recording that is used.
+
 ## Services used in a duel by code
 Public and free, without an account: the MQTT brokers of EMQX, HiveMQ, Mosquitto and Eclipse, and the Nostr relays damus.io, primal.net, offchain.pub and snort.social pass on encrypted notes; the STUN servers of Google and Cloudflare help to open the direct line. They are contacted only after a player makes or types a code.
